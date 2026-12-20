@@ -341,7 +341,8 @@ pub type DrawInput {
     == Error("Shape is a union: the generator writes no decoder for it")
 }
 
-/// The body Line's `useDesign.ts` sends, and one of an SPA older than the links.
+/// The body Line's `useDesign.ts` sends, and the one an SPA from before links
+/// sent.
 pub fn generated_decoders_decode_request_bodies_test() {
   let body =
     "{\"labels\": {\"demand\": \"Demand\", \"demands\": \"Demands\", \"piece\": \"Piece\", \"pieces\": \"Pieces\"},

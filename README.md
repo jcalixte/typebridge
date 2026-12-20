@@ -10,7 +10,8 @@ typebridge reads that module and writes two files:
   request body;
 - a TypeScript file with the matching types, for the frontend.
 
-There are no options. The rules below are the whole behaviour.
+typebridge takes no options: the conventions below decide every name and
+shape.
 
 ```sh
 gleam add --dev typebridge
@@ -28,8 +29,8 @@ its path gives the module the generated Gleam imports (`src/app/wire.gleam`
 is imported as `app/wire`).
 
 With `--check`, typebridge writes nothing. It exits 0 when both files match
-the source and 1 when either is stale, so a build step can refuse a forgotten
-regeneration:
+the source and 1 when either is stale, so CI fails when someone changed the
+source and forgot to regenerate:
 
 ```sh
 gleam run -m typebridge -- --check src/app/wire.gleam src/app/wire_json.gleam ../src/lib/wire.ts
@@ -53,8 +54,9 @@ gleam run -m typebridge -- --check src/app/wire.gleam src/app/wire_json.gleam ..
   of a request body may be absent or null, so it is optional in TypeScript.
   A union cannot be part of a request body.
 - The `///` comment of a type or a field becomes its JSDoc.
-- Types must be public, with no type parameter. Anything else is refused with
-  a message naming the type and field.
+- Types must be public and have no type parameter, and every field needs a
+  label. typebridge stops with an error that names the type, or the field,
+  breaking a rule.
 
 ### Example
 

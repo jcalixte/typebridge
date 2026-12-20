@@ -1,5 +1,6 @@
-//// Writes the Gleam JSON encoders and decoders and the TypeScript types of
-//// the types declared in one Gleam module. The conventions are in README.md.
+//// Reads the custom types of one Gleam module and writes their JSON encoders
+//// and decoders in Gleam, and their TypeScript types. README.md has the
+//// conventions.
 ////
 //// ```sh
 //// gleam run -m typebridge -- src/app/wire.gleam src/app/wire_json.gleam ../src/lib/wire.ts
@@ -90,7 +91,7 @@ fn run(
   }
 }
 
-/// `src/bluebin/wire.gleam` → `bluebin/wire`.
+/// `src/bluebin/wire.gleam` gives `bluebin/wire`.
 pub fn module_of(path: String) -> Result(String, String) {
   let segments = string.split(path, "/")
   let after_root =
@@ -239,7 +240,7 @@ fn definition(
   }
 }
 
-/// `ReworkItem` of `PriorityItem` → `rework`.
+/// `ReworkItem` of `PriorityItem` gives `rework`.
 fn variant_kind(variant: String, type_: String) -> String {
   let word = last_word(type_)
   case variant != word && string.ends_with(variant, word) {
