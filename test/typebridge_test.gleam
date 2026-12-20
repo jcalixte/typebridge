@@ -341,8 +341,6 @@ pub type DrawInput {
     == Error("Shape is a union: the generator writes no decoder for it")
 }
 
-/// The body Line's `useDesign.ts` sends, and the one an SPA from before links
-/// sent.
 pub fn generated_decoders_decode_request_bodies_test() {
   let body =
     "{\"labels\": {\"demand\": \"Demand\", \"demands\": \"Demands\", \"piece\": \"Piece\", \"pieces\": \"Pieces\"},
@@ -412,8 +410,7 @@ fn without_header(text: String) -> String {
   }
 }
 
-/// Line's wire.gleam gives the files Line's own generator wrote.
-pub fn line_output_is_unchanged_test() {
+pub fn line_generator_output_is_unchanged_test() {
   let assert Ok(source) = simplifile.read("test/fixtures/wire.gleam")
   let assert Ok(gleam) = simplifile.read("test/fixtures/wire_json.gleam.txt")
   let assert Ok(typescript) = simplifile.read("test/fixtures/wire.ts")
